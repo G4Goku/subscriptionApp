@@ -1,37 +1,41 @@
-const Joi = require('joi');
-const constants =require('../../utils/constants')
+const Joi = require('joi')
+const constants = require('../../utils/constants')
 
-const authValidation = {
-    register: (req, res, next) => {
-        const userRegisterSchema = Joi.object({
-            userName: Joi.string()
-                .min(2)
-                .max(20)
-                .required(),
-            password: Joi.string()
-                .pattern(new RegExp('^[a-zA-Z0-9]{3,30}$')),
-            email: Joi.string()
-                .email({ minDomainSegments: 2, tlds: { allow: ['com', 'net'] } })
-        });
-        const { error } = userRegisterSchema.validate(req.body);
-        validationError(error,res,next)
-    },
-    login: (req, res, next) => {
-        const userLoginSchema = Joi.object({
-            email: Joi.string()
-                .email({ minDomainSegments: 2, tlds: { allow: ['com', 'net'] } }),
-            password: Joi.string()
-                .pattern(new RegExp('^[a-zA-Z0-9]{3,30}$'))
-                .required()
-        });
-        const { error } = userLoginSchema.validate(req.body);
-        validationError(error,res,next)
-    }
-};
+const email = Joi.string().trim().lowercase().email({ tlds: { allow: false } }).required()
 
-const validationError = (error,res,next)=>{
-    if (error) return res.status(400).json({ error: error.details[0].message, message: constants.BAD_REQUEST });
-        next();
+const schemas = {
+    register: Joi.object({
+        userName: Joi.string().trim().min(2).max(30).required(),
+        email,
+        password: Joi.string().min(6).max(72).required()
+    }),
+    // no length rule on login, so accounts made under older rules still sign in
+    login: Joi.object({
+        email,
+        password: Joi.string().required()
+    }),
+    myListItem: Joi.object({
+        tmdbId: Joi.number().integer().positive().required(),
+        mediaType: Joi.string().valid('movie', 'tv').required(),
+        title: Joi.string().allow('', null).max(300),
+        posterPath: Joi.string().allow('', null).max(300),
+        backdropPath: Joi.string().allow('', null).max(300)
+    })
 }
 
-module.exports = authValidation;
+/**
+ * Validates the body and replaces it with the normalised value (trimmed,
+ * lowercased email and so on), dropping unknown keys.
+ */
+const validate = (schema) => (req, res, next) => {
+    const { error, value } = schema.validate(req.body, { stripUnknown: true })
+    if (error) return res.status(400).json({ error: error.details[0].message, message: error.details[0].message || constants.BAD_REQUEST })
+    req.body = value
+    next()
+}
+
+module.exports = {
+    register: validate(schemas.register),
+    login: validate(schemas.login),
+    myListItem: validate(schemas.myListItem)
+}

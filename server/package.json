@@ -1,10 +1,13 @@
 {
-  "name": "vidly",
+  "name": "netflix-clone-server",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Express API for the Netflix clone: auth, Stripe subscriptions and the TMDB catalogue",
+  "main": "app.js",
   "scripts": {
-    "start": "nodemon app.js"
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "test": "node --test \"test/**/*.test.js\"",
+    "seed:stripe": "node scripts/seed-stripe.js"
   },
   "keywords": [],
   "author": "",
@@ -21,5 +24,8 @@
     "morgan": "^1.10.0",
     "nodemon": "^3.0.1",
     "stripe": "^14.5.0"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }
