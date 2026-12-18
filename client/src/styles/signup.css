@@ -1,0 +1,195 @@
+/* white sign-up flow: plan intro, plan picker, checkout results */
+
+.signup-main {
+  width: 100%;
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 3rem var(--gutter) 5rem;
+}
+
+.signup-main--wide {
+  max-width: 72rem;
+}
+
+.signup-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 3rem;
+  text-align: center;
+}
+
+.signup-step__mark {
+  width: 3.25rem;
+  height: 3.25rem;
+  padding: 0.6rem;
+  margin-bottom: 1.5rem;
+  border: 2px solid var(--red);
+  border-radius: 50%;
+  color: var(--red);
+}
+
+.signup-step__count {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.signup-step h1,
+.signup-title {
+  margin: 0.25rem 0 1.5rem;
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  font-weight: 700;
+}
+
+.checklist {
+  display: grid;
+  gap: 1rem;
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+  font-size: 1.1rem;
+  text-align: left;
+}
+
+.checklist li {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.checklist svg {
+  flex: none;
+  margin-top: 0.2rem;
+  font-size: 1.4rem;
+  color: var(--red);
+}
+
+/* plan picker */
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.plan-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem;
+  border: 1px solid var(--line-light);
+  border-radius: 1rem;
+  cursor: pointer;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.plan-card:hover {
+  border-color: #c5c5c5;
+}
+
+.plan-card--selected {
+  border-color: transparent;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.16);
+}
+
+.plan-card:focus-within {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.plan-card__head {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-height: 5.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: 0.6rem;
+  background: #f3f3f3;
+}
+
+/* tiers read from blue to red as they climb */
+.plan-card--selected.plan-card--tier-0 .plan-card__head {
+  background: radial-gradient(140% 160% at 100% 100%, #2e45a5 0%, #0f1b3d 60%);
+  color: #fff;
+}
+
+.plan-card--selected.plan-card--tier-1 .plan-card__head {
+  background: radial-gradient(140% 160% at 100% 100%, #6c27b4 0%, #1f1047 60%);
+  color: #fff;
+}
+
+.plan-card--selected.plan-card--tier-2 .plan-card__head {
+  background: radial-gradient(140% 160% at 100% 100%, var(--red) 0%, #3b0d26 60%);
+  color: #fff;
+}
+
+.plan-card__name {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.plan-card__resolution {
+  font-size: 0.95rem;
+}
+
+.plan-card__tick {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-size: 1.4rem;
+}
+
+.plan-card__rows {
+  margin: 0;
+  padding: 0.25rem 0.75rem 0.5rem;
+}
+
+.plan-card__row {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--line-light);
+}
+
+.plan-card__row:last-child {
+  border-bottom: 0;
+}
+
+.plan-card__row dt {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.plan-card__row dd {
+  margin: 0.15rem 0 0;
+  font-weight: 700;
+  color: #4d4d4d;
+}
+
+.fine-print {
+  max-width: 48rem;
+  margin: 1.5rem 0;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.signup-actions {
+  display: flex;
+  justify-content: center;
+}
+
+/* below 600px the six rows per plan get long; keep only what differs */
+@media (max-width: 600px) {
+  .plan-card__row:nth-child(4),
+  .plan-card__row:nth-child(5),
+  .plan-card__row:nth-child(6) {
+    display: none;
+  }
+
+  .plan-card__row:nth-child(3) {
+    border-bottom: 0;
+  }
+
+  .plan-card:not(.plan-card--selected) .plan-card__rows {
+    display: none;
+  }
+}

@@ -1,0 +1,209 @@
+.account {
+  max-width: 46rem;
+  margin: 0 auto;
+}
+
+.account__head {
+  margin-bottom: 2rem;
+}
+
+.account__head h1 {
+  font-size: 2.25rem;
+}
+
+.account-muted {
+  color: var(--ink-muted);
+}
+
+.account-section {
+  margin-bottom: 2.5rem;
+}
+
+.account-section h2 {
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+}
+
+.account-card {
+  margin: 0 0 1rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--line-light);
+  border-radius: 0.6rem;
+}
+
+.membership {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.membership__plan {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.membership__price {
+  margin: 0.15rem 0 0.5rem;
+  font-size: 1.05rem;
+}
+
+.membership__card {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line-light);
+}
+
+.membership__brand {
+  text-transform: capitalize;
+  font-weight: 700;
+}
+
+.pill {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: #ececec;
+  color: #4d4d4d;
+}
+
+.pill--active,
+.pill--paid,
+.pill--trialing {
+  background: #e3f6e8;
+  color: #146c2e;
+}
+
+.pill--past_due,
+.pill--unpaid,
+.pill--open,
+.pill--ending {
+  background: var(--warning-bg);
+  color: var(--warning-ink);
+}
+
+.pill--uncollectible,
+.pill--void {
+  background: var(--error-bg);
+  color: var(--error-ink);
+}
+
+/* rows that open the Stripe customer portal */
+.account-rows {
+  padding: 0;
+  list-style: none;
+}
+
+.account-rows li + li {
+  border-top: 1px solid var(--line-light);
+}
+
+.account-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 1rem 1.5rem;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: var(--ink);
+}
+
+.account-row:hover {
+  background: #f7f7f7;
+}
+
+.account-row:disabled {
+  cursor: progress;
+}
+
+.account-row .spinner-inline {
+  padding: 0;
+}
+
+.account-row__label {
+  display: block;
+  font-weight: 700;
+}
+
+.account-row__detail {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.account-row--danger .account-row__label {
+  color: var(--red);
+}
+
+/* billing history */
+.table-scroll {
+  overflow-x: auto;
+}
+
+.invoices {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.invoices th {
+  padding: 0 0.75rem 0.5rem 0;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--ink-muted);
+  text-align: left;
+}
+
+.invoices td {
+  padding: 0.75rem 0.75rem 0.75rem 0;
+  border-top: 1px solid var(--line-light);
+  white-space: nowrap;
+}
+
+.invoices td:nth-child(2) {
+  white-space: normal;
+  min-width: 12rem;
+}
+
+.invoices__links {
+  text-align: right;
+}
+
+.invoices__links a {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  color: var(--ink-muted);
+}
+
+.invoices__links a:hover {
+  color: var(--ink);
+}
+
+.profile {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.profile dt {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.profile dd {
+  margin: 0;
+}
