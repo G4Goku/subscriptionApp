@@ -1,23 +1,19 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import NavBar from "../../components/NavBar";
+import { FiXCircle } from "react-icons/fi";
+import SignupLayout from "../signup/SignupLayout";
 
-const SubscriptionCancel = () => {
-    return (
-        <React.Fragment>
-            <NavBar />
-            <div className="d-flex justify-content-center mt-5">
-                <div className="text-center subscription_result">
-                    <i className="fa-regular fa-circle-xmark fa-2xl" style={{ color: "#d30d0d" }}></i>
-                    <h4 className="mt-3">Checkout cancelled.</h4>
-                    <p className="text-muted">
-                        You have not been charged. Pick a plan whenever you're ready.
-                    </p>
-                    <Link className="btn btn-danger mt-2" to="/planCard">Back to plans</Link>
-                </div>
-            </div>
-        </React.Fragment>
-    )
-}
+const SubscriptionCancel = () => (
+  <SignupLayout>
+    <div className="result result--light">
+      <FiXCircle className="result__icon result__icon--error" aria-hidden="true" />
+      <h1>Checkout cancelled</h1>
+      <p>You have not been charged. Pick a plan whenever you're ready.</p>
+      <Link className="btn btn--red btn--large btn--wide" to="/signup/plans">
+        Back to plans
+      </Link>
+    </div>
+  </SignupLayout>
+);
 
-export default SubscriptionCancel
+export default SubscriptionCancel;

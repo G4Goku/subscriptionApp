@@ -1,17 +1,17 @@
 const User = require('../model/user.modal')
 const jwt = require('jsonwebtoken')
-const secretKey = process.env.JWT_TOKEN
-const stripeSecretKey = process.env.STRIPE_SECRET_KEY
-const stripe = require('stripe')(stripeSecretKey)
+const stripe = require('../config/stripe')
 
-const register = async (data) =>{
+const TOKEN_TTL = process.env.JWT_EXPIRES_IN || '7d'
+
+const register = async (data) => {
     const result = await User.create(data)
-    return result   
+    return result
 }
 
-const getUserByEmail = async (data) =>{
-    const result = await User.findOne(data)
-    return result 
+const getUserByEmail = async ({ email }) => {
+    const result = await User.findOne({ email: String(email).toLowerCase().trim() })
+    return result
 }
 
 const getUserById = async (id) => {
@@ -19,22 +19,45 @@ const getUserById = async (id) => {
     return user
 }
 
-const createStripeCustomer = async (userData) => {
+const createStripeCustomer = async ({ userName, email }) => {
     const customer = await stripe.customers.create({
-        name: userData.userName,
-        email: userData.email
-      });
+        name: userName,
+        email
+    })
     return customer
 }
 
-const generateToken = (user) => {
-    return jwt.sign(user,secretKey)
+const linkUserToCustomer = async (userId, customerId) => {
+    // lets the dashboard and webhook logs point back at the app's user
+    await stripe.customers.update(customerId, { metadata: { userId: String(userId) } })
 }
 
-module.exports ={
+const deleteStripeCustomer = async (customerId) => {
+    await stripe.customers.del(customerId)
+}
+
+const generateToken = ({ sub }) => {
+    return jwt.sign({ sub: String(sub) }, process.env.JWT_TOKEN, { expiresIn: TOKEN_TTL })
+}
+
+/**
+ * The shape of a user the API is willing to send back: never the password hash
+ * or internal ids.
+ */
+const toPublicUser = (user) => ({
+    id: String(user._id),
+    userName: user.userName,
+    email: user.email,
+    createdAt: user.createdAt
+})
+
+module.exports = {
     getUserByEmail,
     register,
     getUserById,
     createStripeCustomer,
-    generateToken
+    linkUserToCustomer,
+    deleteStripeCustomer,
+    generateToken,
+    toPublicUser
 }
